@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendations - JobMatch AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><i class="fas fa-briefcase"></i> JobMatch AI</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/recommendations" class="active">Recommendations</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="recommendations-section">
+            <h2>Job Recommendations</h2>
+            
+            <div class="selector-panel">
+                <div class="form-group">
+                    <label for="candidateSelect">Select Candidate:</label>
+                    <select id="candidateSelect">
+                        <option value="">-- Choose a candidate --</option>
+                    </select>
+                    <button onclick="generateRecommendations()" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> Get Recommendations
+                    </button>
+                </div>
+            </div>
+
+            <!-- Candidate Info -->
+            <div id="candidateInfo" class="candidate-info-panel" style="display: none;">
+                <div class="info-card">
+                    <h3 id="candidateName"></h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Email:</span>
+                            <span id="candidateEmail"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Academic Score:</span>
+                            <span id="candidateCGPA"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Experience:</span>
+                            <span id="candidateExperience"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Location:</span>
+                            <span id="candidateLocation"></span>
+                        </div>
+                    </div>
+                    <div class="skills-display">
+                        <h4>Skills:</h4>
+                        <div id="candidateSkillsTags" class="tags"></div>
+                    </div>
+                    <p id="candidateResume" class="small-text"></p>
+                </div>
+            </div>
+
+            <!-- Recommendations List -->
+            <div id="recommendationsContainer" class="recommendations-container" style="display: none;">
+                <h3>Ranked Job Recommendations</h3>
+                <p id="jobsSourceStatus" class="small-text"></p>
+                <div id="jobsList" class="jobs-list">
+                    <!-- Jobs will be loaded here -->
+                </div>
+                <div id="metricsPanel" class="metrics-panel"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <i class="fas fa-search"></i>
+                <p>Select a candidate to view personalized job recommendations</p>
+            </div>
+        </section>
+
+        <!-- Success/Error Messages -->
+        <div id="successMessage" class="alert alert-success" style="display: none;">
+            <i class="fas fa-check-circle"></i> <span id="successText"></span>
+        </div>
+
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobMatch AI. Powered by Advanced Machine Learning.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+</body>
+</html>

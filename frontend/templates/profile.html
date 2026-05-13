@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile - JobMatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><i class="fas fa-briefcase"></i> JobMatch</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/profile" class="active">Profile</a></li>
+                <li><a href="/recommendations">Recommendations</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="profile-section">
+            <h2>Candidate Profile</h2>
+
+            <div class="profile-forms">
+                <!-- New Candidate Form -->
+                <div id="newCandidateForm" class="form-panel">
+                    <h3>Create New Profile</h3>
+
+                    <div class="entry-mode-tabs" role="tablist" aria-label="Profile entry method">
+                        <button type="button" class="entry-mode-button active" data-mode="manual"
+                            onclick="switchProfileMode('manual')">
+                            <i class="fas fa-keyboard"></i> Manual Details
+                        </button>
+                        <button type="button" class="entry-mode-button" data-mode="resume"
+                            onclick="switchProfileMode('resume')">
+                            <i class="fas fa-file-arrow-up"></i> Upload Resume
+                        </button>
+                    </div>
+
+                    <!-- MANUAL FORM -->
+
+                    <form id="manualCandidateForm" class="profile-entry-form active" enctype="multipart/form-data">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="manualName">Full Name *</label>
+                                <input type="text" id="manualName" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="manualEmail">Email *</label>
+                                <input type="email" id="manualEmail" name="email" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="manualPhone">
+                                    Phone Number
+                                </label>
+
+                                <input type="tel" id="manualPhone" name="phone">
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="manualScoreType">
+                                    Academic Score Type *
+                                </label>
+
+                                <select id="manualScoreType" name="score_type" onchange="toggleScoreInput('manual')">
+
+                                    <option value="cgpa8">
+                                        CGPA on 8 scale
+                                    </option>
+
+                                    <option value="cgpa4">
+                                        CGPA on 4 scale
+                                    </option>
+
+                                    <option value="percentage">
+                                        Percentage
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- SCORE INPUTS -->
+
+                        <div class="form-row">
+
+                            <div class="form-group" id="manualCgpa8Group">
+
+                                <label for="manualCgpa8">
+                                    CGPA (0-8)
+                                </label>
+
+                                <input type="number" id="manualCgpa8" name="cgpa8" min="0" max="8" step="0.01" required>
+                            </div>
+
+                            <div class="form-group" id="manualCgpa4Group" style="display:none;">
+
+                                <label for="manualCgpa4">
+                                    CGPA (0-4)
+                                </label>
+
+                                <input type="number" id="manualCgpa4" name="cgpa4" min="0" max="4" step="0.01">
+                            </div>
+
+                            <div class="form-group" id="manualPercentageGroup" style="display:none;">
+
+                                <label for="manualPercentage">
+                                    Percentage
+                                </label>
+
+                                <input type="number" id="manualPercentage" name="percentage" min="0" max="100"
+                                    step="0.01">
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="manualExperience">
+                                    Years of Experience
+                                </label>
+
+                                <input type="number" id="manualExperience" name="years_of_experience" min="0"
+                                    step="0.5">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="manualLocation">
+                                    Preferred Location
+                                </label>
+
+                                <input type="text" id="manualLocation" name="preferred_location">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manualBio">
+                                Professional Bio
+                            </label>
+
+                            <textarea id="manualBio" name="bio" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manualSkills">
+                                Skills
+                            </label>
+
+                            <textarea id="manualSkills" name="skills" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manualDomains">
+                                Domains
+                            </label>
+
+                            <textarea id="manualDomains" name="domains" rows="2"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manualRoles">
+                                Previous Roles
+                            </label>
+
+                            <textarea id="manualRoles" name="previous_roles" rows="2"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+
+                            <i class="fas fa-save"></i>
+                            Save Profile
+
+                        </button>
+
+                    </form>
+
+                    <!-- RESUME FORM -->
+
+                    <form id="resumeCandidateForm" class="profile-entry-form" enctype="multipart/form-data">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="resumeName">
+                                    Full Name *
+                                </label>
+
+                                <input type="text" id="resumeName" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resumeEmail">
+                                    Email *
+                                </label>
+
+                                <input type="email" id="resumeEmail" name="email" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="resumeScoreType">
+                                    Academic Score Type *
+                                </label>
+
+                                <select id="resumeScoreType" name="score_type" onchange="toggleScoreInput('resume')">
+
+                                    <option value="cgpa8">
+                                        CGPA on 8 scale
+                                    </option>
+
+                                    <option value="cgpa4">
+                                        CGPA on 4 scale
+                                    </option>
+
+                                    <option value="percentage">
+                                        Percentage
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="resumeLocation">
+                                    Preferred Location
+                                </label>
+
+                                <input type="text" id="resumeLocation" name="preferred_location">
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group" id="resumeCgpa8Group">
+
+                                <label for="resumeCgpa8">
+                                    CGPA (0-8)
+                                </label>
+
+                                <input type="number" id="resumeCgpa8" name="cgpa8" min="0" max="8" step="0.01" required>
+                            </div>
+
+                            <div class="form-group" id="resumeCgpa4Group" style="display:none;">
+
+                                <label for="resumeCgpa4">
+                                    CGPA (0-4)
+                                </label>
+
+                                <input type="number" id="resumeCgpa4" name="cgpa4" min="0" max="4" step="0.01">
+                            </div>
+
+                            <div class="form-group" id="resumePercentageGroup" style="display:none;">
+
+                                <label for="resumePercentage">
+                                    Percentage
+                                </label>
+
+                                <input type="number" id="resumePercentage" name="percentage" min="0" max="100"
+                                    step="0.01">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="resumeOnlyFile">
+                                Upload Resume *
+                            </label>
+
+                            <input type="file" id="resumeOnlyFile" name="resume" required>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+
+                            <i class="fas fa-file-upload"></i>
+                            Upload Resume Profile
+
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Existing Candidates List -->
+                <div id="candidatesList" class="candidates-panel">
+                    <h3>Existing Profiles</h3>
+                    <div id="candidatesContainer" class="candidates-container">
+                        <p class="loading">Loading candidates...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="alert alert-success" style="display: none;">
+            <i class="fas fa-check-circle"></i> <span id="successText"></span>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobMatch AI. Powered by Advanced Machine Learning.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+
+</html>

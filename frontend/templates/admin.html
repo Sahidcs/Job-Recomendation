@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JobMatch AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><i class="fas fa-briefcase"></i> JobMatch</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/recommendations">Recommendations</a></li>
+                <li><a href="/admin" class="active">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="admin-section">
+            <h2>Admin Dashboard</h2>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Total Candidates</h4>
+                        <p id="totalCandidates" class="stat-number">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Total Jobs</h4>
+                        <p id="totalJobs" class="stat-number">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Active Jobs</h4>
+                        <p id="activeJobs" class="stat-number">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Total Recommendations</h4>
+                        <p id="totalRecommendations" class="stat-number">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-button active" onclick="switchTab('jobs')">
+                    <i class="fas fa-briefcase"></i> Manage Jobs
+                </button>
+                <button class="tab-button" onclick="switchTab('candidates')">
+                    <i class="fas fa-users"></i> View Candidates
+                </button>
+                <button class="tab-button" onclick="switchTab('data')">
+                    <i class="fas fa-database"></i> Sample Data
+                </button>
+                <button class="tab-button" onclick="switchTab('internet')">
+                    <i class="fas fa-cloud-arrow-down"></i> Internet Jobs
+                </button>
+                <button class="tab-button" onclick="switchTab('metrics')">
+                    <i class="fas fa-chart-simple"></i> Evaluation
+                </button>
+            </div>
+
+            <!-- Jobs Tab -->
+            <div id="jobsTab" class="admin-tab active">
+                <h3>Job Postings</h3>
+                
+                <!-- Add Job Form -->
+                <div class="form-panel">
+                    <h4>Create New Job Posting</h4>
+                    <form id="jobForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title *</label>
+                                <input type="text" id="jobTitle" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobCompany">Company *</label>
+                                <input type="text" id="jobCompany" name="company" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Description</label>
+                            <textarea id="jobDescription" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobSkills">Required Skills (comma-separated)</label>
+                                <textarea id="jobSkills" name="required_skills" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobDomains">Domains (comma-separated)</label>
+                                <textarea id="jobDomains" name="domains" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobLocations">Locations (comma-separated)</label>
+                                <textarea id="jobLocations" name="locations" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobType">Job Type</label>
+                                <select id="jobType" name="job_type">
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Internship">Internship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="minExp">Min Experience (years)</label>
+                                <input type="number" id="minExp" name="min_experience" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxExp">Max Experience (years)</label>
+                                <input type="number" id="maxExp" name="max_experience" min="0" value="10">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="minCGPA">Min CGPA (8 scale)</label>
+                                <input type="number" id="minCGPA" name="min_cgpa" min="0" max="8" step="0.1" value="4.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxCGPA">Max CGPA (8 scale)</label>
+                                <input type="number" id="maxCGPA" name="max_cgpa" min="0" max="8" step="0.1" value="8.0">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Job
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Jobs List -->
+                <div id="jobsList" class="data-list">
+                    <p class="loading">Loading jobs...</p>
+                </div>
+            </div>
+
+            <!-- Candidates Tab -->
+            <div id="candidatesTab" class="admin-tab">
+                <h3>Candidates</h3>
+                <div id="candidatesList" class="data-list">
+                    <p class="loading">Loading candidates...</p>
+                </div>
+            </div>
+
+            <!-- Sample Data Tab -->
+            <div id="dataTab" class="admin-tab">
+                <h3>Sample Data</h3>
+                <div class="sample-data-panel">
+                    <p>Load sample candidates and job postings to test the recommendation system.</p>
+                    <button onclick="seedSampleData()" class="btn btn-primary">
+                        <i class="fas fa-database"></i> Load Sample Data
+                    </button>
+                </div>
+            </div>
+
+            <div id="internetTab" class="admin-tab">
+                <h3>Import Current Internet Job Openings</h3>
+                <div class="form-panel">
+                    <form id="internetJobsForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="internetQuery">Search Keywords</label>
+                                <input type="text" id="internetQuery" name="query" placeholder="e.g., Python React Data Analyst">
+                            </div>
+                            <div class="form-group">
+                                <label for="internetLocation">Location</label>
+                                <input type="text" id="internetLocation" name="location" placeholder="e.g., Remote, India, Bangalore">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="internetLimit">Maximum Jobs</label>
+                                <input type="number" id="internetLimit" name="limit" min="1" max="100" value="40">
+                            </div>
+                            <div class="form-group">
+                                <label for="internetProviders">Providers</label>
+                                <select id="internetProviders" name="providers">
+                                    <option value="remotive,arbeitnow,theirstack">Public APIs + TheirStack if configured</option>
+                                    <option value="remotive,arbeitnow">Public APIs only</option>
+                                    <option value="remotive">Remotive only</option>
+                                    <option value="arbeitnow">Arbeitnow only</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-cloud-arrow-down"></i> Sync Internet Jobs
+                        </button>
+                    </form>
+                    <p id="internetImportStatus" class="small-text"></p>
+                </div>
+            </div>
+
+            <div id="metricsTab" class="admin-tab">
+                <h3>Model Evaluation</h3>
+                <div class="sample-data-panel">
+                    <p>Evaluate SLSQP, Logistic Regression, Random Forest, and the Borda ensemble using current candidate-job pairs.</p>
+                    <button onclick="trainAndEvaluate()" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i> Run Evaluation
+                    </button>
+                </div>
+                <div id="metricsList" class="metrics-grid" style="margin-top: 18px;"></div>
+            </div>
+        </section>
+
+        <!-- Messages -->
+        <div id="successMessage" class="alert alert-success" style="display: none;">
+            <i class="fas fa-check-circle"></i> <span id="successText"></span>
+        </div>
+
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobMatch AI. Powered by Advanced Machine Learning.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
